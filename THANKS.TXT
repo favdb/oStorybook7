@@ -1,0 +1,80 @@
+Storybook is developed with several "external" API, tools and resources
+
+IDE
+---------
+NetBeans : version 21, Apache License v2.0
+    http://netbeans.apache.org
+    Integrated Development Environment
+
+Eclipse :
+    http://www.eclipse.org
+    Integrated Development Environment
+
+Libraries
+---------
+FlatLaf: FormDev Software, Apache License 2.0
+    Version: 2.1
+    https://www.formdev.com/flatlaf/
+    Look and Feel for Java Swing desktop applications
+    Library: flatlaf-2.1.jar
+    Source code: https://github.com/JFormDesigner/FlatLaf
+
+IDW-GPL : GPL v2
+    InfoNode Docking Windows is developed by NNL Technology AB.
+    Version: 1.6.1 (25/02/2009)
+    http://www.infonode.net
+    Advanced GUIs for Java applications.
+    Note: the source code is embedded, do not upgrade
+
+JCalendar: LGPL v2.1, by Kai Tödter
+    Version: 2004
+    https://github.com/toedter/jcalendar
+    Date chooser bean for graphically picking a date.
+
+JOrtho : GPL
+    Version: 1.0 (11/03/2013)
+    https://www.inetsoftware.de/other-products/jortho
+    Open Source spell-checker
+    Note: the source code is embedded, do not upgrade
+
+Jsoup : Jonathan Hedley, liberal MIT license
+    Version: 1.13.1 (29/02/2020)
+    http://jsoup.org/
+    HTML parser
+    Note: the source code is embedded, do not upgrade
+
+Miglayout : Miginfo.com, free BSD or GPL
+    Version: 4.0 (11/08/2011)
+    http://www.miglayout.com/
+    Initial developer: Mikael Grev
+    Layout manager.
+    Note: the source code is embedded, do not upgrade
+
+SHEF : Bob Tantlinger, LGPL v2.1
+    Version: 2009-05-12
+    http://shef.sourceforge.net/
+    HTML editing framework and component library
+    Note: the source code is embedded, do not upgrade
+
+RsyntaxTextArea: Robert Futrell, BSD 3-Clause license
+    Version: 3.0.6
+    RSyntaxTextArea is a syntax highlighting text component
+    Library: rsyntaxtextarea-3.1.4.jar
+
+Tools
+------------
+NSIS, Nullsoft, zlib/libpng license + bzip2 license + Common Public License version 1.0
+    Version: 2.5
+    https://nsis.sourceforge.io
+    Système pour créer des installateurs Windows
+
+Dictionaries & Others
+---------------------
+English synonyms extracted from Merriam-Webdster's dictionary
+    https://www.merriam-webster.com/
+
+French synonyms extracted from CRISCO-DES
+    https://crisco4.unicaen.fr/des/
+
+Image templates for the Cover generator from Victoria's Journals
+    http://www.victoriasjournals.com/

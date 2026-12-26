@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- English rules for Sifter -->
+<sift-rules>
+    <!-- extra space ignored
+    <rule id="TYPO_DOUBLE_SPACE">
+        <regex> {2,}</regex>
+        <message>Espaces multiples détectées.</message>
+        <replacement> </replacement>
+        <example incorrect="un  deux   trois" correct="un deux trois"/>
+    </rule>
+    -->
+    <rule id="TYPO_SPACE_BEFORE_COMMA_PERIOD">
+        <regex>(?&lt;=\p{L}) +(?=[,.](?:\s|$))</regex>
+        <message>Extra space before comma or point.</message>
+        <replacement></replacement>
+        <example incorrect="a word , then an other ." correct="a word, then an other."/>
+        <example incorrect="Read ... then" correct="Read... then"/>
+    </rule>
+    <rule id="TYPO_MISSING_SPACE_AFTER_COMMA">
+        <regex>(?&lt;=\p{L}),(?=\p{L})</regex>
+        <message>Missing space after comma.</message>
+        <replacement>, </replacement>
+        <example incorrect="one,two 1,5" correct="one, two 1,5"/>
+    </rule>
+    <rule id="TYPO_SPACE_INSIDE_PARENTHESES">
+        <regex>(?&lt;=\() +(?=[^\s)])|(?&lt;=[^\s(]) +(?=\))</regex>
+        <message>Space into paranthesis.</message>
+        <replacement></replacement>
+        <example incorrect="( a ) (b)" correct="(a) (b)"/>
+    </rule>
+    <!-- Duplicate words; <except> lists valid repetitions. Suggestion keeps the first word. -->
+    <rule id="DUPLICATE_WORD">
+        <regex>(?iu)(?&lt;![\p{L}\p{N}'’])(\p{L}{2,})[ \t\u00A0\u202F\r\n]+\1(?![\p{L}\p{N}])</regex>
+        <message>Repeated word.</message>
+        <replacement>$1</replacement>
+        <except group="1">that,had,can,will,do,may,is,are,very,far,hear,no,bye,ha,ho,tut,yum,nom,tsk,knock,chop,tick,tock</except>
+        <example incorrect="in in the house" correct="in the house"/>
+        <example incorrect="He said that that was true" correct="He said that that was true"/>
+        <example incorrect="They had had enough" correct="They had had enough"/>
+    </rule>
+    <stopwords>
+        that, with, this, have, from, they, were, been, will, would, there,
+        their, what, about, which, when, your, said, them, than, then, into, could
+    </stopwords>
+</sift-rules>

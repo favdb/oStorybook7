@@ -1,0 +1,19 @@
+Définition de la vue Arbre et du DnD
+
+Ne concerne que les éléments "textes" (parties, chapitres, scènes)
+
+Lorsqu'on sélectionne un élément pour le déplacer (le prendre, Drag):
+- l'icône doit symboliser l'action de prendre (une main)
+- il faut matérialiser la nouvelle localisation (un ligne bleue)
+- lorsqu'on lache l'élément à la nouvelle place (Drop) il faut renuméroter les éléments du même type pour que la nouvelle disposition soit prise en compte
+
+Matérialisation d'un emplacement cible, via une ligne bleue:
+- au début de la rubrique concernant le type d'élément
+- entre deux éléments du même type
+- à la fin de la rubrique concernant le type d'élément 
+
+Renumérotation des parties, de 1 en 1.
+Renumérotation des chapitres, de 1 en 1 dans chaque partie
+Renumérotation de la scène, de 1 en 1 dans le chapitre concerné, puis renuméroter toutes les scènes selon Scenes.renumber(MainFrame mainFrame)
+
+

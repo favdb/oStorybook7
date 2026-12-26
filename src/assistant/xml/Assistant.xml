@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ * Copyright (C) 2022 favdb
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+-->
+<assistant>
+    <book>
+        <tab name="scenetext" title="Text">
+            <combobox name="polti" title="Situation"
+                      prompt="based on '36 dramatic situations' by G. Polti">
+                <elem name="1" title="Supplication"
+                      prompt="The Supplicant is chased, harmed or otherwise threatened by the Persecutor and begs for help from the Power in Authority. (Andromeda / Robin Hood)"/>
+                <elem name="2" title="Deliverance"
+                      prompt="The unfortunate has caused a conflict, and the threatener is to carry out justice, but the rescuer saves the unfortunate. (Ifigenia in Tauride, Deliverance)"/>
+                <elem name="3" title="Crime pursued by vengeance"
+                      prompt="The criminal commits a crime that will not see justice, so the avenger seeks justice by punishing the criminal. (The Count of Monte Cristo)"/>
+                <elem name="4" title="Vengeance taken for kin upon kin"
+                      prompt="Two entities, the Guilty and the Avenging Kinsmen, are put into conflict over wrongdoing to the Victim, who is allied to both. (Hamlet)"/>
+                <elem name="5" title="Pursuit"
+                      prompt="The fugitive flees punishment for a misunderstood conflict. (The Fugitive)"/>
+                <elem name="6" title="Disaster"
+                      prompt="The vanquished power falls from their place after being defeated by the victorious enemy or being informed of such a defeat by the messenger. (Agamemnon)"/>
+                <elem name="7" title="Falling prey to cruelty/misfortune"
+                      prompt="The unfortunate suffers from misfortune and/or at the hands of the master. (Faust)"/>
+                <elem name="8" title="Revolt"
+                      prompt="The tyrant, a cruel power, is plotted against by the conspirator. (Antigone, Julius Caesar)"/>
+                <elem name="9" title="Daring enterprise"
+                      prompt="The bold leader takes the object from the adversary by overpowering the adversary. (Queste del Saint Graal)"/>
+                <elem name="10" title="Abduction"
+                      prompt="The abductor takes the abducted from the guardian. (Helen of Troy)"/>
+                <elem name="11" title="The enigma"
+                      prompt="The interrogator poses a problem to the seeker and gives a seeker better ability to reach the seeker's goals. (Oedipus and the Sphinx / Miss Marple)"/>
+                <elem name="12" title="Obtaining"
+                      prompt="The solicitor is at odds with the adversary who refuses to give the solicitor an object in the possession of the adversary, or an arbitrator decides who gets the object desired by opposing parties (the solicitor and the adversary). (Apple of Discord)"/>
+                <elem name="13" title="Enmity of kin"
+                      prompt="The Malevolent Kinsman and the Hated or a second Malevolent Kinsman conspire together. (As You Like It)"/>
+                <elem name="14" title="Rivalry of kin"
+                      prompt="The Object of Rivalry chooses the Preferred Kinsman over the Rejected Kinsman. (Wuthering Heights)"/>
+                <elem name="15" title="Murderous adultery"
+                      prompt="Two Adulterers conspire to kill the Betrayed Spouse. (Clytemnestra and Aegisthus)"/>
+                <elem name="16" title="Madness"
+                      prompt="A person becomes temporarily Mad, losing control and harming the Victim. (Jack the Ripper)"/>
+                <elem name="17" title="Fatal imprudence"
+                      prompt="The Imprudent, by neglect or ignorance, loses the Object Lost or wrongs the Victim. (Jurassic Park)"/>
+                <elem name="18" title="Involuntary crimes of love"
+                      prompt="The Lover and the Beloved have unknowingly broken a taboo through their romantic relationship, and the Revealer reveals this to them. (Oedipus and Jocasta)"/>
+                <elem name="19" title="Slaying of kin unrecognized"
+                      prompt="The Slayer kills the Unrecognized Victim. (Oedipus and Laius)"/>
+                <elem name="20" title="Self-sacrifice for an ideal"
+                      prompt="The Hero sacrifices the Person or Thing for their Ideal, which is then taken by the Creditor. (Braveheart)"/>
+                <elem name="21" title="Self-sacrifice for kindred"
+                      prompt="The Hero gives up something in order to help a relative or friend. (Life is Beautiful)"/>
+                <elem name="22" title="All sacrificed for a passion"
+                      prompt="A Lover sacrifices a Person or Thing for the Object of their Passion, which is then lost forever. (Superman II)"/>
+                <elem name="23" title="Necessity of sacrificing loved ones"
+                      prompt="The Hero wrongs the Beloved Victim because of the Necessity for their Sacrifice. (28 Days Later)"/>
+                <elem name="24" title="Rivalry of superior and inferior"
+                      prompt="The Superior Rival is set against an Inferior Rival, both vying for the Object of Rivalry. (David and Goliath)"/>
+                <elem name="25" title="Adultery"
+                      prompt="The Deceived Spouse is cuckolded by Two Adulterers, one the partner of the Deceived Spouse."/>
+                <elem name="26" title="Crimes of love"
+                      prompt="The Lover loves the Beloved, but this love is illicit in some way, breaking social codes. (Lolita)"/>
+                <elem name="27" title="Discovery of the dishonour of a loved one"
+                      prompt="The Discoverer discovers the wrongdoing committed by the Guilty One. (Mulan)"/>
+                <elem name="28" title="Obstacles to love"
+                      prompt="Two Lovers want to be together, but they are prevented from doing so by some difficult Obstacle. (Romeo andt Juliet)"/>
+                <elem name="29" title="An enemy loved"
+                      prompt="The allied Lover and Hater have diametrically opposed attitudes towards the Beloved Enemy. (Romeo and Juliet)"/>
+                <elem name="30" title="Ambition"
+                      prompt="The Ambitious Person seeks the Thing Coveted and is opposed by the Adversary. (Macbeth)"/>
+                <elem name="31" title="Conflict with a god"
+                      prompt="The Mortal challenges the Immortal. (The Truman Show)"/>
+                <elem name="32" title="Mistaken jealousy"
+                      prompt="The Jealous One falls victim to the Cause or the Author of the Mistake and becomes jealous of the Object and becomes conflicted with the Supposed Accomplice. (Othello)"/>
+                <elem name="33" title="Erroneous judgment"
+                      prompt="The Mistaken One makes some judgment about or is suspicious about the Victim, instead of the Guilty Person. (The Count of Monte Christo)"/>
+                <elem name="34" title="Remorse"
+                      prompt="The Culprit wrongs the Victim or commits the Sin, and is at odds with the Interrogator who seeks to understand the situation. (Crime and Punishment)"/>
+                <elem name="35" title="Recovery of a lost one"
+                      prompt="The Seeker looks for and finds the One Found. (Taken)"/>
+                <elem name="36" title="Loss of loved ones"
+                      prompt="The killing of the Kinsman Slain by the Executioner is witnessed by the Kinsman. (Gladiator)"/>
+            </combobox>
+            <combobox name="stage" title="Stage"
+                      prompt="inspired by Christopher Vogler in 'A Practical Guide to The Hero with a Thousand Faces'">
+                <elem name="1" title="The Ordinary World"
+                      prompt="the hero is seen in their everyday life."/>
+                <elem name="2" title="The Call to Adventure"
+                      prompt="the initiating incident of the story."/>
+                <elem name="3" title="Refusal of the Call"
+                      prompt="the hero experiences some hesitation to answer the call."/>
+                <elem name="4" title="Meeting with the Mentor"
+                      prompt="the hero gains the supplies, knowledge, and confidence needed to commence the adventure."/>
+                <elem name="5" title="Crossing the First Threshold"
+                      prompt="the hero commits wholeheartedly to the adventure."/>
+                <elem name="6" title="Tests, Allies, and Enemies"
+                      prompt="the hero explores the special world, faces trial, and makes friends and enemies."/>
+                <elem name="7" title="Approach to the Innermost Cave"
+                      prompt="the hero nears the center of the story and the special world."/>
+                <elem name="8" title="The Ordeal"
+                      prompt="the hero faces the greatest challenge yet and experiences death and rebirth."/>
+                <elem name="9" title="Reward"
+                      prompt="the hero experiences the consequences of surviving death."/>
+                <elem name="10" title="The Road Back"
+                      prompt="the hero returns to the ordinary world or continues to an ultimate destination."/>
+                <elem name="11" title="The Resurrection"
+                      prompt="the hero experiences a final moment of death and rebirth so they are pure when they reenter the ordinary world."/>
+                <elem name="12" title="Return with the Elixir"
+                      prompt="the hero returns with something to improve the ordinary world."/>
+            </combobox>
+            <combobox name="Step" title="Step" prompt="Steps of the snowflakes method">
+                <elem name="1"
+                      title="1-Summarize in one sentence"
+                      prompt="summarize the general subject of the story in one sentence."/>
+                <elem name="2"
+                      title="2-Summarize in one paragraph"
+                      prompt="summarize the story in five or six sentences (half a page)."/>
+                <elem name="3"
+                      title="3-Introduce the main characters (simply list them)"
+                      prompt="introduce each main character."/>
+                <elem name="3.1"
+                      title="3.1-Summarize the characters simply"
+                      prompt="summarize each character in one simple sentence."/>
+                <elem name="3.2"
+                      title="3.2-Detailed summary of the characters"
+                      prompt="summarize in 5 or 6 sentences each character."/>
+                <elem name="4"
+                      title="4-Detail the synopsis"
+                      prompt="detail each sentence of step 2 in a full paragraph, equivalent to one page."/>
+                <elem name="5"
+                      title="5-Describe the plot"
+                      prompt="describe and summarize the plot, on page for the main characters, more basic for the secondary characters."/>
+                <elem name="6"
+                      title="6-Develop the synopsis"
+                      prompt="expand the synopsis of step 4 to four or five pages."/>
+                <elem name="7"
+                      title="7-Detail the characters"
+                      prompt="detail each character, with background and synopsis. Use the character wizard if necessary."/>
+                <elem name="8"
+                      title="8-Write down the list of scenes"
+                      prompt="summarize each scene in one sentence."/>
+                <elem name="9"
+                      title="9-Write the scenes"
+                      prompt="detail each scene."/>
+            </combobox>
+        </tab>
+    </book>
+    <person>
+        <tab name="physic" title="Physic"
+             prompt="Physical characteristics of the person">
+            <combobox name="eyes" title="Eyes"
+                      elements="Black; Brown; Green; Blue"/>
+            <combobox name="hair" title="Hair"
+                      elements="Black; Brown; Auburn; Blond; Red; White"/>
+            <textfield name="mouth" title="Mouth"
+                       prompt="Describe the mouth."/>
+            <textfield name="nose" title="Nose"
+                       prompt="Describe the nose."/>
+            <textfield name="ears" title="Ears"
+                       prompt="Describe the ears."/>
+            <combobox name="hands" title="Hands"
+                      elements="Broad; Narrow; Fine; Long"/>
+            <textfield name="body" title="Body"
+                       prompt="Describe the general appearance of the body."/>
+            <textfield name="heavy" title="Heavyweight"
+                       prompt="Describe the corpulence."/>
+            <textfield name="height" title="Height" len="5"
+                       prompt="Give the size (in inches)."/>
+            <textfield name="weight" title="Weight" len="5"
+                       prompt="Give the weight (in pounds)."/>
+        </tab>
+        <tab name="behaviour" title="Behaviour"
+             prompt="Behaviour, Attitude and Relations">
+            <textarea name="behaviour" title="Behaviour"
+                      prompt="Describe the character's behaviour: way of looking, laughing, talking, crying, walking, dressing, drinking, eating."/>
+            <textarea name="attitudes" title="Attitudes"
+                      prompt="Describe the attitudes of the person : state of mind towards objects, actions, other persons or groups."/>
+            <textarea name="relations" title="Relations"
+                      prompt="Describe relationships with partner(s), family, friends, classmates, co-workers."/>
+        </tab>
+        <tab name="psychology" title="Psychology"
+             prompt="Psychology, Religion and Opinions">
+            <textarea name="psychology" title="Psychology"
+                      prompt="Describe all psychological aspects of the character."/>
+            <textarea name="beliefs" title="Beliefs"
+                      prompt="Describe religious beliefs."/>
+            <textarea name="opinions" title="Opinions"
+                      prompt="Describe the character's religious beliefs, political opinions."/>
+            <textarea name="passions" title="Passions"
+                      prompt="Describe the character's passions, hobbies, obsessions."/>
+            <textarea name="vices" title="Vices"
+                      prompt="Describe vices and vertues."/>
+        </tab>
+        <tab name="george" title="George" prompt="Elizabeth George: the five importants caractéristics">
+            <textarea name="need" title="Central need"
+                      prompt="description of the central need(s): to be competent, to do one's duty, to belong, excitement or so call 'vital flow', authenticity, to be right at all costs, living in excitement"/>
+            <textarea name="pressure" title="Pressure"
+                      prompt="what he does when he is under pressure: some potential pathological approaches observable in human beings: hallucinations, obsessions, irresistible impulses, addictions, denial, hysteria, hypochondria, illness, aggressive behaviors towards others or turned against oneself, manias and phobias" />
+            <textarea name="sexuality" title="Sexuality"
+                      prompt="The way to deal with sexuality"/>
+            <textarea name="past" title="Past"
+                      prompt="Something from the past that had a huge impact"/>
+            <textarea name="quest" title="=Quest"
+                      prompt="What he wants in the story: to set a goal for each character in a given scene."/>
+        </tab>
+    </person>
+    <item>
+        <tab name="description" title="Description">
+            <combobox name="type" title="Type"
+                      elements="Weapon;Tool;Object of nature;Technological object;Animal;Vegetable;Mineral;Other"/>
+            <combobox name="shape" title="Shape"
+                      elements="Square;Rectangular;Oval;Round/circular;Triangular;Spherical;Other"/>
+            <textfield name="details" title="Details"
+                       prompt="shape details (example: Lying, Short, ...)"/>
+            <textfield name="size" title="Size"
+                       prompt="description of size or dimensions."/>
+            <textfield name="material" title="Material"
+                       prompt="description of the material, or materials."/>
+            <textfield name="color" title="Color(s)"
+                       prompt="description of the color, or colors."/>
+            <textarea name="history" title="History"
+                      prompt="what is the history of this item?"/>
+        </tab>
+        <tab name="aspects" title="Aspects">
+            <textarea name="aspect" title="Aspect"
+                      prompt="description of appearance and consistency (hard, soft, thorny, smooth, etc.)."/>
+            <textarea name="use" title="Use"
+                      prompt="description of use, function, utility."/>
+            <textarea name="emotion" title="Emotions"
+                      prompt="what are the dominant emotions that can be felt, or felt by the main characters, in relation to this item?"/>
+            <textarea name="analogies" title="Analogies"
+                      prompt="analogies to use to describe the object."/>
+        </tab>
+    </item>
+    <location>
+        <tab name="description" title="Description">
+            <textfield name="colors" title="Colors"
+                       prompt="dominant color(s)"/>
+            <combobox name="season" title="Season"
+                      elements="Summer;Autumn;Winter;Spring;Undefiend"/>
+            <combobox name="landscape" title="Landscape"
+                      elements="City;Montain;Country;Sea;Lake shore;Riverside;Other"/>
+            <textarea name="history" title="History"
+                      prompt="what is the history of this place?"/>
+        </tab>
+        <tab name="aspects" title="Aspects">
+            <textarea name="ambience" title="General ambience"
+                      prompt="describe briefly the atmosphere (e.g. dark and scary, bright and joyful, etc...)."/>
+            <textarea name="emotion" title="Emotions"
+                      prompt="what are the dominant emotions that can be felt, or felt by the main characters, in relation to this place?"/>
+        </tab>
+    </location>
+    <plot></plot>
+</assistant>

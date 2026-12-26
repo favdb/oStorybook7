@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Règles de grammaire françaises : même schéma que typographic.xml. -->
+<sift-rules>
+    <!-- Mot doublé ; <except> liste les répétitions légitimes. La suggestion garde le premier mot. -->
+    <rule id="DUPLICATE_WORD">
+        <regex>(?iu)(?&lt;![\p{L}\p{N}'’])(\p{L}{2,})[ \t\u00A0\u202F\r\n]+\1(?![\p{L}\p{N}])</regex>
+        <message>Mot répété.</message>
+        <replacement>$1</replacement>
+        <except group="1">nous,vous,bien,très,plus,moins,tout,tous,pas,non,oui,loin,peu,beau,fort,vite,bla,tic,tac,toc,chut,ah,oh,eh,ha,hé,ho,hi,ba,bon,doucement,lentement,encore,jamais,merci,allez</except>
+        <example incorrect="de de la maison" correct="de la maison"/>
+        <example incorrect="Que que ce soit" correct="Que ce soit"/>
+        <example incorrect="nous nous voyons" correct="nous nous voyons"/>
+    </rule>
+    <!-- Espace insécable manquante avant ? ! ; :  (exclut 12:30, http://, page?id=1) -->
+    <rule id="TYPO_FR_MISSING_NBSP">
+        <regex>(?&lt;=[\p{L}\p{N}])([?!;:])(?![\p{L}\p{N}/])</regex>
+        <message>Espace insécable manquante avant le signe de ponctuation.</message>
+        <replacement>\u00A0$1</replacement>
+        <example incorrect="Quoi? Voilà: oui" correct="Quoi\u00A0? Voilà\u00A0: oui"/>
+        <example incorrect="12:30 http://x page?id=1" correct="12:30 http://x page?id=1"/>
+    </rule>
+    <!-- Espace ordinaire avant ? ! ; : -> insécable (exclut l'émoticône " :)") -->
+    <rule id="TYPO_FR_SPACE_BEFORE_PUNCT">
+        <regex>(?&lt;=[\p{L}\p{N}»)”…]) (?=[?!;]|:(?![)\p{L}\p{N}/]))</regex>
+        <message>L'espace avant ce signe de ponctuation doit être insécable.</message>
+        <replacement>\u00A0</replacement>
+        <example incorrect="Quoi ? Voilà : oui ;" correct="Quoi\u00A0? Voilà\u00A0: oui\u00A0;"/>
+        <example incorrect="super :)" correct="super :)"/>
+    </rule>
+    <!-- Apostrophe droite -> typographique -->
+    <rule id="TYPO_FR_APOSTROPHE">
+        <regex>(?&lt;=\p{L})'(?=\p{L})</regex>
+        <message>Utilisez l'apostrophe typographique (’).</message>
+        <replacement>’</replacement>
+        <example incorrect="l'avion d'aujourd'hui" correct="l’avion d’aujourd’hui"/>
+        <example incorrect="rock 'n' roll" correct="rock 'n' roll"/>
+    </rule>
+    <!-- Espace parasite après une élision : "l' homme" -->
+    <rule id="TYPO_FR_SPACE_AFTER_ELISION">
+        <regex>(?&lt;=\b(?:[ldjmtscnLDJMTSCN]|[Qq]u|[Jj]usqu|[Ll]orsqu|[Pp]uisqu)['’]) (?=\p{L})</regex>
+        <message>Espace superflue après l'apostrophe d'élision.</message>
+        <replacement></replacement>
+        <example incorrect="l' homme qu' il" correct="l'homme qu'il"/>
+    </rule>
+    <!-- Guillemets « » : espace insécable à l'intérieur -->
+    <rule id="TYPO_FR_GUILLEMET_OPEN_NBSP">
+        <regex>(«)(?=[^\s\u00A0\u202F»])</regex>
+        <message>Espace insécable manquante après le guillemet ouvrant.</message>
+        <replacement>$1\u00A0</replacement>
+        <example incorrect="«mot»" correct="«\u00A0mot»"/>
+    </rule>
+    <rule id="TYPO_FR_GUILLEMET_CLOSE_NBSP">
+        <regex>(?&lt;=[^\s\u00A0\u202F«])(»)</regex>
+        <message>Espace insécable manquante avant le guillemet fermant.</message>
+        <replacement>\u00A0$1</replacement>
+        <example incorrect="«\u00A0mot»" correct="«\u00A0mot\u00A0»"/>
+    </rule>
+    <rule id="TYPO_FR_GUILLEMET_OPEN_SPACE">
+        <regex>(?&lt;=«) </regex>
+        <message>L'espace après « doit être insécable.</message>
+        <replacement>\u00A0</replacement>
+        <example incorrect="« mot »" correct="«\u00A0mot »"/>
+    </rule>
+    <rule id="TYPO_FR_GUILLEMET_CLOSE_SPACE">
+        <regex>(?&lt;=[^\s«]) (?=»)</regex>
+        <message>L'espace avant » doit être insécable.</message>
+        <replacement>\u00A0</replacement>
+        <example incorrect="« mot »" correct="« mot\u00A0»"/>
+    </rule>
+    <!-- Guillemets droits " -> « » (ouvrant : début/après espace ou ( [ ; fermant : avant espace/ponctuation/fin) -->
+    <rule id="TYPO_FR_STRAIGHT_QUOTE_OPEN">
+        <regex>(?&lt;![^\s(\[—–])"(?=[^\s"])</regex>
+        <message>Remplacez le guillemet droit par un guillemet ouvrant français.</message>
+        <replacement>«\u00A0</replacement>
+        <example incorrect="Il dit &quot;oui&quot;." correct="Il dit «\u00A0oui&quot;."/>
+    </rule>
+    <rule id="TYPO_FR_STRAIGHT_QUOTE_CLOSE">
+        <regex>(?&lt;=[^\s(\["])"(?![^\s.,;:!?)\]…])</regex>
+        <message>Remplacez le guillemet droit par un guillemet fermant français.</message>
+        <replacement>\u00A0»</replacement>
+        <example incorrect="Il dit &quot;oui&quot;." correct="Il dit &quot;oui\u00A0»."/>
+    </rule>
+
+    <!-- Mots vides ignorés par la détection des répétitions.
+     Cumulatif : le fichier utilisateur ajoute des mots, ou en retire avec remove="true". -->
+    <stopwords>
+        dans, pour, avec, sont, cette, mais, vous, nous, leur, leurs, plus,
+        tout, tous, toute, toutes, elle, elles, être, avoir, fait, comme, sans,
+        sous, chez, même, aussi, alors, puis, donc, ainsi, quand, dont
+    </stopwords>
+</sift-rules>
