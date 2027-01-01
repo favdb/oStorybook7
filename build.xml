@@ -79,7 +79,7 @@
         <property name="jarbundler.signature" value="${ant.project.name}, oStorybook.eu" />
         <property name="jarbundler.mainclass" value="storybook.App" />
         <property name="jarbundler.icon" value="storybook-icon.icns" />
-        <property name="jarbundler.jvmversion" value="1.8+" />
+        <property name="jarbundler.jvmversion" value="1.21+" />
         <property name="jarbundler.version" value="${sb.version}" />
         <property name="jarbundler.infostring" value="${ant.project.name} ${sb.version}, ${TODAY}" />
         <property name="jarbundler.build" value="" />

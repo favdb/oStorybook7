@@ -3,16 +3,11 @@
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
-            <file>file:/xDev/oStorybook/oStorybook7/oStorybook7/build.xml</file>
-            <file>file:/xDev/oStorybook/oStorybook7/oStorybook7/ABOUT.TXT</file>
-            <file>file:/xDev/oStorybook/oStorybook7/oStorybook7/oStorybook.sh</file>
-            <file>file:/xDev/oStorybook/oStorybook7/oStorybook7/src/storybook/dialog/AboutDlg.java</file>
-            <file>file:/xDev/oStorybook/oStorybook7/oStorybook7/README.md</file>
-            <file>file:/xDev/oStorybook/oStorybook7/oStorybook7/src/storybook/ui/panels/storymap/Storymap.java</file>
-            <file>file:/xDev/oStorybook/oStorybook7/oStorybook7/Versions.txt</file>
-            <file>file:/xDev/oStorybook/oStorybook7/oStorybook7/THANKS.TXT</file>
             <file>file:/xDev/oStorybook/oStorybook7/oStorybook7/TODO.txt</file>
-            <file>file:/xDev/oStorybook/oStorybook7/oStorybook7/oStorybook.bat</file>
+            <file>file:/xDev/oStorybook/oStorybook7/oStorybook7/src/storybook/ui/panels/memoria/MemoriaCanvas.java</file>
+            <file>file:/xDev/oStorybook/oStorybook7/oStorybook7/src/storybook/ui/panels/memoria/MemoriaNode.java</file>
+            <file>file:/xDev/oStorybook/oStorybook7/oStorybook7/src/storybook/ui/panels/memoria/MemoriaCollector.java</file>
+            <file>file:/xDev/oStorybook/oStorybook7/oStorybook7/src/storybook/ui/panels/memoria/MemoriaEntityType.java</file>
         </group>
     </open-files>
 </project-private>

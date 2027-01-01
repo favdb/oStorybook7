@@ -1,8 +1,7 @@
 /*
- * 2026
  * oStorybook: Open Source software for novelists and authors.
  * Original idea 2008 - 2012 Martin Mustun
- * Copyright (C) Favdb
+ * Copyright (C) 2026 Favdb
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -14,7 +13,7 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  */
-package storybook.ui.panels.memoria.model;
+package storybook.ui.panels.memoria;
 
 import java.awt.Graphics2D;
 import java.awt.Image;
@@ -30,9 +29,9 @@ import resources.icons.IconUtil;
 import storybook.db.abs.AbstractEntity;
 
 /**
- * Cache léger de BufferedImage pour Memoria :
- * - clé entité : "TYPE:id:size" (évite les collisions d'icônes personnalisées/couleurs)
- * - clé générique : "KEY:size" (ancres / repli ICONS.K)
+ * Lightweight BufferedImage cache for Memoria: <br>
+ * - entity key: “TYPE:id:size” (prevents custom icon/color collisions) <br>
+ * - generic key: “KEY:size” (anchors / ICONS.K fallback)
  */
 public final class MemoriaIconCache {
 
@@ -97,26 +96,30 @@ public final class MemoriaIconCache {
 		if (icon == null) {
 			return null;
 		}
-		BufferedImage source = toBufferedImage(icon, size);
-		if (source == null) {
+		BufferedImage src = toBufferedImage(icon, size);
+		if (src == null) {
 			return null;
 		}
-		if (source.getWidth() == size && source.getHeight() == size) {
-			return source;
+		if (src.getWidth() == size && src.getHeight() == size) {
+			return src;
 		}
 		BufferedImage target = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);
 		Graphics2D g2 = target.createGraphics();
 		try {
-			g2.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
-			g2.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
-			g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+			g2.setRenderingHint(RenderingHints.KEY_INTERPOLATION,
+					RenderingHints.VALUE_INTERPOLATION_BICUBIC);
+			g2.setRenderingHint(RenderingHints.KEY_RENDERING,
+					RenderingHints.VALUE_RENDER_QUALITY);
+			g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
+					RenderingHints.VALUE_ANTIALIAS_ON);
 
-			double ratio = Math.min((double) size / source.getWidth(), (double) size / source.getHeight());
-			int drawW = Math.max(1, (int) Math.round(source.getWidth() * ratio));
-			int drawH = Math.max(1, (int) Math.round(source.getHeight() * ratio));
+			double ratio = Math.min((double) size / src.getWidth(),
+					(double) size / src.getHeight());
+			int drawW = Math.max(1, (int) Math.round(src.getWidth() * ratio));
+			int drawH = Math.max(1, (int) Math.round(src.getHeight() * ratio));
 			int dx = (size - drawW) / 2;
 			int dy = (size - drawH) / 2;
-			g2.drawImage(source, dx, dy, drawW, drawH, null);
+			g2.drawImage(src, dx, dy, drawW, drawH, null);
 		} finally {
 			g2.dispose();
 		}
@@ -129,8 +132,10 @@ public final class MemoriaIconCache {
 			if (img instanceof BufferedImage bi) {
 				return bi;
 			}
-			int w = (img != null && img.getWidth(null) > 0) ? img.getWidth(null) : Math.max(1, icon.getIconWidth());
-			int h = (img != null && img.getHeight(null) > 0) ? img.getHeight(null) : Math.max(1, icon.getIconHeight());
+			int w = (img != null && img.getWidth(null) > 0)
+					? img.getWidth(null) : Math.max(1, icon.getIconWidth());
+			int h = (img != null && img.getHeight(null) > 0)
+					? img.getHeight(null) : Math.max(1, icon.getIconHeight());
 			if (w <= 0 || h <= 0) {
 				w = fallbackSize;
 				h = fallbackSize;
@@ -155,4 +160,5 @@ public final class MemoriaIconCache {
 		}
 		return bi;
 	}
+
 }

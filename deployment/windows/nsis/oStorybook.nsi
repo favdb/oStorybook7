@@ -2,7 +2,7 @@
 !define APPNAME "oStorybook"
 !define COMPANYNAME "oStorybook"
 # These three must be integers
-!define VERSIONMAJOR 6
+!define VERSIONMAJOR 7
 #!define VERSIONMINOR 00
 #!define VERSIONBUILD 00
 #!define DESCRIPTION "${VERSIONMAJOR}.${VERSIONMINOR}.${VERSIONBUILD}"
@@ -10,8 +10,8 @@
 !define DISTDIR "..\..\..\dist"
 # These will be displayed by the "Click here for support information" link in "Add/Remove Programs"
 # It is possible to use "mailto:" links in here to open the email client
-!define HELPURL "http://ostorybook.tuxfamily.org/v5" # "Support Information" link
-!define UPDATEURL "http://download.tuxfamily.org/ostorybook/" # "Product Updates" link
+!define HELPURL "http://ostorybook.eu" # "Support Information" link
+!define UPDATEURL "http://ostorybook.eu/download/" # "Product Updates" link
 !define ABOUTURL "http://ostorybook.eu/" # "Publisher" link
 # This is the size (in kB) of all the files copied into "Program Files"
 !define INSTALLSIZE 2200

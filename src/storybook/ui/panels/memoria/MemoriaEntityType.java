@@ -1,7 +1,7 @@
 /*
  * oStorybook: Open Source software for novelists and authors.
  * Original idea 2008 - 2012 Martin Mustun
- * (C) 2026 Favdb
+ * Copyright (C) 2026 Favdb
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -13,13 +13,13 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  */
-package storybook.ui.panels.memoria.model;
+package storybook.ui.panels.memoria;
 
 import i18n.I18N;
 import java.util.Objects;
 
 /**
- * Types d'entités pouvant servir de pivot central ou de catégorie dans Memoria.
+ * Types of entities that can serve as a central hub or category in Memoria.
  */
 public sealed interface MemoriaEntityType
 		permits MemoriaEntityType.Scene,
@@ -27,7 +27,6 @@ public sealed interface MemoriaEntityType
 		MemoriaEntityType.Item,
 		MemoriaEntityType.Location,
 		MemoriaEntityType.Plot,
-		MemoriaEntityType.Relation,
 		MemoriaEntityType.Strand,
 		MemoriaEntityType.Tag {
 
@@ -53,10 +52,6 @@ public sealed interface MemoriaEntityType
 
 	}
 
-	record Relation(long id) implements MemoriaEntityType {
-
-	}
-
 	record Strand(long id) implements MemoriaEntityType {
 
 	}
@@ -66,26 +61,24 @@ public sealed interface MemoriaEntityType
 	}
 
 	/**
-	 * Clé de catégorie stable (utile pour les ancres 16x16 et le regroupement).
+	 * Clé de catégorie stable (utile pour les ancres et le regroupement).
 	 */
-	default Category categoryGet() {
+	default CAT categoryGet() {
 		return switch (this) {
 			case Scene ignored ->
-				Category.SCENE;
+				CAT.SCENE;
 			case Person ignored ->
-				Category.PERSON;
+				CAT.PERSON;
 			case Item ignored ->
-				Category.ITEM;
+				CAT.ITEM;
 			case Location ignored ->
-				Category.LOCATION;
+				CAT.LOCATION;
 			case Plot ignored ->
-				Category.PLOT;
-			case Relation ignored ->
-				Category.RELATION;
+				CAT.PLOT;
 			case Strand ignored ->
-				Category.STRAND;
+				CAT.STRAND;
 			case Tag ignored ->
-				Category.TAG;
+				CAT.TAG;
 		};
 	}
 
@@ -96,7 +89,7 @@ public sealed interface MemoriaEntityType
 		return categoryGet().name().toLowerCase() + ":" + id();
 	}
 
-	static MemoriaEntityType of(Category category, long id) {
+	static MemoriaEntityType of(CAT category, long id) {
 		Objects.requireNonNull(category, "category");
 		return switch (category) {
 			case SCENE ->
@@ -109,8 +102,6 @@ public sealed interface MemoriaEntityType
 				new Location(id);
 			case PLOT ->
 				new Plot(id);
-			case RELATION ->
-				new Relation(id);
 			case STRAND ->
 				new Strand(id);
 			case TAG ->
@@ -118,20 +109,19 @@ public sealed interface MemoriaEntityType
 		};
 	}
 
-	public enum Category {
+	public enum CAT {
 		SCENE("scenes", "anchor:scene"),
 		PERSON("persons", "anchor:person"),
 		ITEM("items", "anchor:item"),
 		LOCATION("locations", "anchor:location"),
 		PLOT("plots", "anchor:plot"),
-		RELATION("relations", "anchor:relation"),
 		STRAND("strands", "anchor:strand"),
 		TAG("tags", "anchor:tag");
 
 		private final String msgKey;
 		private final String anchorId;
 
-		Category(String msgKey, String anchorId) {
+		CAT(String msgKey, String anchorId) {
 			this.msgKey = msgKey;
 			this.anchorId = anchorId;
 		}

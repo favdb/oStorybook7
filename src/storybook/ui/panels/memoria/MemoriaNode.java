@@ -1,7 +1,7 @@
 /*
  * oStorybook: Open Source software for novelists and authors.
  * Original idea 2008 - 2012 Martin Mustun
- * (C) 2026 Favdb
+ * Copyright (C) 2026 Favdb
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -13,7 +13,7 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  */
-package storybook.ui.panels.memoria.model;
+package storybook.ui.panels.memoria;
 
 import java.awt.geom.Rectangle2D;
 import java.util.Objects;
@@ -21,18 +21,18 @@ import javax.swing.Icon;
 import resources.icons.ICONS;
 
 /**
- * Nœud affiché dans la vue en étoile de Memoria (centre 64x64, ancre 16x16, feuille 32x32).
+ * Node displayed in Memoria's star view (center 64x64, anchor 16x16, leaf 32x32).
  */
 public final class MemoriaNode {
 
-	public enum Tier {
+	public enum TIER {
 		CENTER(64),
 		ANCHOR(10),
 		LEAF(32);
 
 		private final int iconSize;
 
-		Tier(int iconSize) {
+		TIER(int iconSize) {
 			this.iconSize = iconSize;
 		}
 
@@ -41,43 +41,28 @@ public final class MemoriaNode {
 		}
 	}
 
-	private final String id;
-	private final Tier tier;
+	private final String id, label;
+	private final TIER tier;
 	private final MemoriaEntityType entityType;
-	private final String label;
 	private final ICONS.K iconKey;
 
 	private Icon sourceIcon;
-	private double x;
-	private double y;
-	private boolean pinned;
-	private boolean hovered;
+	private double x, y;
+	private boolean pinned, hovered;
 	private Rectangle2D.Double labelBounds;
 
-	public MemoriaNode(
-			String id,
-			Tier tier,
-			MemoriaEntityType entityType,
-			String label) {
+	public MemoriaNode(String id, TIER tier,
+			MemoriaEntityType entityType, String label) {
 		this(id, tier, entityType, label, defaultIconKeyGet(entityType), null);
 	}
 
-	public MemoriaNode(
-			String id,
-			Tier tier,
-			MemoriaEntityType entityType,
-			String label,
-			ICONS.K iconKey) {
+	public MemoriaNode(String id, TIER tier,
+			MemoriaEntityType entityType, String label, ICONS.K iconKey) {
 		this(id, tier, entityType, label, iconKey, null);
 	}
 
-	public MemoriaNode(
-			String id,
-			Tier tier,
-			MemoriaEntityType entityType,
-			String label,
-			ICONS.K iconKey,
-			Icon sourceIcon) {
+	public MemoriaNode(String id, TIER tier,
+			MemoriaEntityType entityType, String label, ICONS.K iconKey, Icon sourceIcon) {
 		this.id = Objects.requireNonNull(id, "id");
 		this.tier = Objects.requireNonNull(tier, "tier");
 		this.entityType = Objects.requireNonNull(entityType, "entityType");
@@ -101,8 +86,6 @@ public final class MemoriaNode {
 				ICONS.K.ENT_LOCATION;
 			case PLOT ->
 				ICONS.K.ENT_PLOT;
-			case RELATION ->
-				ICONS.K.ENT_RELATION;
 			case STRAND ->
 				ICONS.K.ENT_STRAND;
 			case TAG ->
@@ -118,7 +101,7 @@ public final class MemoriaNode {
 		return id;
 	}
 
-	public Tier tierGet() {
+	public TIER tierGet() {
 		return tier;
 	}
 
@@ -192,7 +175,7 @@ public final class MemoriaNode {
 	}
 
 	public boolean pivotableGet() {
-		return tier != Tier.ANCHOR;
+		return tier != TIER.ANCHOR;
 	}
 
 	public double distanceSqTo(double worldX, double worldY) {
@@ -234,4 +217,5 @@ public final class MemoriaNode {
 	public String toString() {
 		return "MemoriaNode{" + id + ", tier=" + tier + ", label='" + label + "'}";
 	}
+
 }

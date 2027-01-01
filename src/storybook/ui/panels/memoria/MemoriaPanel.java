@@ -1,8 +1,7 @@
 /*
- * 2026
  * oStorybook: Open Source software for novelists and authors.
  * Original idea 2008 - 2012 Martin Mustun
- * Copyright (C) Favdb
+ * Copyright (C) 2026 Favdb
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,7 +19,6 @@ import api.mig.swing.MigLayout;
 import i18n.I18N;
 import java.awt.BorderLayout;
 import java.awt.Component;
-import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
 import java.beans.PropertyChangeEvent;
 import java.io.File;
@@ -36,6 +34,7 @@ import javax.swing.JLabel;
 import javax.swing.JList;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JToolBar;
 import javax.swing.filechooser.FileNameExtensionFilter;
 import resources.icons.ICONS;
 import resources.icons.IconUtil;
@@ -43,18 +42,15 @@ import storybook.Pref;
 import storybook.db.EntityUtil;
 import storybook.db.abs.AbstractEntity;
 import storybook.db.book.Book;
+import storybook.renderer.EntityLCR;
 import storybook.tools.LOG;
 import storybook.tools.html.Html;
+import storybook.ui.MIG;
 import storybook.ui.frames.MainFrame;
 import storybook.ui.panels.AbstractPanel;
-import storybook.ui.panels.memoria.model.MemoriaCollector;
-import storybook.ui.panels.memoria.model.MemoriaEntityType;
-import storybook.ui.panels.memoria.model.MemoriaIconCache;
-import storybook.ui.panels.memoria.model.MemoriaLayout;
-import storybook.ui.panels.memoria.model.MemoriaNode;
 
 /**
- * Panneau principal de la vue Memoria (rendu Swing/Graphics2D sans JUNG).
+ * Main panel of the Memoria view (rendered using Swing/Graphics2D).
  */
 public class MemoriaPanel extends AbstractPanel {
 
@@ -64,13 +60,7 @@ public class MemoriaPanel extends AbstractPanel {
 
 	private JComboBox<EntityItem> cbType;
 	private JComboBox<AbstractEntity> cbEntity;
-	private JCheckBox ckScenes;
-	private JCheckBox ckPersons;
-	private JCheckBox ckLocations;
-	private JCheckBox ckItems;
-	private JCheckBox ckPlots;
-	private JCheckBox ckStrands;
-	private JCheckBox ckRelations;
+	private JCheckBox ckScenes, ckPersons, ckLocations, ckItems, ckPlots, ckStrands;
 
 	private AbstractEntity currentEntity;
 	private boolean updatingCombos;
@@ -89,11 +79,11 @@ public class MemoriaPanel extends AbstractPanel {
 	@Override
 	public void initUi() {
 		setLayout(new BorderLayout());
-		add(buildToolbar(), BorderLayout.NORTH);
+		add(initToolbar(), BorderLayout.NORTH);
 		add(canvas, BorderLayout.CENTER);
 
 		canvas.iconProvSet((node, size) -> {
-			if (node == null || node.tierGet() == MemoriaNode.Tier.ANCHOR) {
+			if (node == null || node.tierGet() == MemoriaNode.TIER.ANCHOR) {
 				return null;
 			}
 			AbstractEntity entity = resolveEntity(node.entityTypeGet());
@@ -101,7 +91,7 @@ public class MemoriaPanel extends AbstractPanel {
 		});
 
 		canvas.tooltipProvSet(node -> {
-			if (node == null || node.tierGet() == MemoriaNode.Tier.ANCHOR) {
+			if (node == null || node.tierGet() == MemoriaNode.TIER.ANCHOR) {
 				return null;
 			}
 			AbstractEntity entity = resolveEntity(node.entityTypeGet());
@@ -113,55 +103,52 @@ public class MemoriaPanel extends AbstractPanel {
 
 		canvas.nodeClickListenerSet(this::onNodeClicked);
 
-		loadTypeCombo();
+		loadCbType();
 		restoreSelectionFromPref();
 		refreshGraph();
 	}
 
-	private JPanel buildToolbar() {
-		JPanel panel = new JPanel(new MigLayout("flowx, insets 4 6 4 6, fillx"));
-
+	@Override
+	public JToolBar initToolbar() {
+		super.initToolbar();
+		JPanel p = new JPanel(new MigLayout(MIG.get(MIG.FILLX, MIG.INS0, MIG.GAP1)));
+		p.setOpaque(false);
+		// type selection
+		p.add(new JLabel(I18N.getColonMsg("type")));
 		cbType = new JComboBox<>();
 		cbType.setRenderer(new EntityTypeCellRenderer());
+		p.add(cbType);
 		cbEntity = new JComboBox<>();
-		cbEntity.setRenderer(new EntityCellRenderer());
+		cbEntity.setRenderer(new EntityLCR());
 		cbEntity.setPrototypeDisplayValue(new DummyEntity("MMMMMMMMMMMMMMMMMMMM"));
+		p.add(cbEntity, "w 220!");
+		// checkbox to show scenes, persons, locations, items, plots, strands
+		p.add(ckScenes = new JCheckBox(Book.TYPE.SCENES.toString(), true));
+		p.add(ckPersons = new JCheckBox(Book.TYPE.PERSONS.toString(), true));
+		p.add(ckLocations = new JCheckBox(Book.TYPE.LOCATIONS.toString(), true));
+		p.add(ckItems = new JCheckBox(Book.TYPE.ITEMS.toString(), true));
+		p.add(ckPlots = new JCheckBox(Book.TYPE.PLOTS.toString(), true));
+		p.add(ckStrands = new JCheckBox(Book.TYPE.STRANDS.toString(), true));
+		ckStrands.setVisible(mainFrame.project.strands.getCount() > 1);
+		toolbar.add(p);
 
-		ckScenes = new JCheckBox(Book.TYPE.SCENE.toString(), true);
-		ckPersons = new JCheckBox(Book.TYPE.PERSON.toString(), true);
-		ckLocations = new JCheckBox(Book.TYPE.LOCATION.toString(), true);
-		ckItems = new JCheckBox(Book.TYPE.ITEM.toString(), true);
-		ckPlots = new JCheckBox(Book.TYPE.PLOT.toString(), true);
-		ckStrands = new JCheckBox(Book.TYPE.STRAND.toString(), true);
-		ckRelations = new JCheckBox(Book.TYPE.RELATION.toString(), true);
-
+		// buttons to refresh or export
+		JPanel actions = new JPanel(new MigLayout(MIG.get(MIG.INS0, MIG.GAP1)));
 		JButton btReset = new JButton(IconUtil.getIconSmall(ICONS.K.REFRESH));
-		btReset.setToolTipText("memoria.reset_view");
+		btReset.setToolTipText(I18N.getMsg("refresh"));
 		btReset.addActionListener(e -> canvas.resetView());
+		actions.add(btReset);
 
 		JButton btExport = new JButton(IconUtil.getIconSmall(ICONS.K.F_EXPORT));
-		btExport.setToolTipText("PNG");
+		btExport.setToolTipText(I18N.getMsg("export.png"));
 		btExport.addActionListener(this::onExportPng);
-
-		panel.add(new JLabel(I18N.getMsg("type")));
-		panel.add(cbType);
-		panel.add(cbEntity, "w 220!");
-		panel.add(ckScenes);
-		panel.add(ckPersons);
-		panel.add(ckLocations);
-		panel.add(ckItems);
-		panel.add(ckPlots);
-		panel.add(ckStrands);
-		panel.add(ckRelations);
-
-		JPanel actions = new JPanel(new FlowLayout(FlowLayout.RIGHT, 4, 0));
-		actions.add(btReset);
 		actions.add(btExport);
-		panel.add(actions, "dock east");
+
+		toolbar.add(actions, MIG.RIGHT);
 
 		cbType.addActionListener(e -> {
 			if (!updatingCombos) {
-				loadEntityCombo(null);
+				loadCbEntity(null);
 				refreshGraph();
 			}
 		});
@@ -178,15 +165,15 @@ public class MemoriaPanel extends AbstractPanel {
 				ckLocations,
 				ckItems,
 				ckPlots,
-				ckStrands,
-				ckRelations)) {
+				ckStrands
+		)) {
 			ck.addActionListener(e -> refreshGraph());
 		}
 
-		return panel;
+		return toolbar;
 	}
 
-	private void loadTypeCombo() {
+	private void loadCbType() {
 		updatingCombos = true;
 		try {
 			cbType.removeAllItems();
@@ -196,8 +183,7 @@ public class MemoriaPanel extends AbstractPanel {
 					Book.TYPE.LOCATION,
 					Book.TYPE.ITEM,
 					/*Book.TYPE.PLOT,
-					Book.TYPE.STRAND,
-					Book.TYPE.RELATION,*/
+					Book.TYPE.STRAND,*/
 					Book.TYPE.TAG)) {
 				cbType.addItem(new EntityItem(type));
 			}
@@ -206,7 +192,7 @@ public class MemoriaPanel extends AbstractPanel {
 		}
 	}
 
-	private void loadEntityCombo(AbstractEntity preselect) {
+	private void loadCbEntity(AbstractEntity preselect) {
 		updatingCombos = true;
 		try {
 			cbEntity.removeAllItems();
@@ -229,8 +215,6 @@ public class MemoriaPanel extends AbstractPanel {
 					mainFrame.project.plots.getList();
 				case STRAND ->
 					mainFrame.project.strands.getList();
-				case RELATION ->
-					mainFrame.project.relations.getList();
 				case TAG ->
 					mainFrame.project.tags.getList();
 				default ->
@@ -256,15 +240,14 @@ public class MemoriaPanel extends AbstractPanel {
 		}
 	}
 
-	private MemoriaCollector.FilterOptions currentFilters() {
-		return new MemoriaCollector.FilterOptions(
+	private MemoriaCollector.FilterOpt currentFilters() {
+		return new MemoriaCollector.FilterOpt(
 				ckScenes.isSelected(),
 				ckPersons.isSelected(),
 				ckLocations.isSelected(),
 				ckItems.isSelected(),
 				ckPlots.isSelected(),
-				ckStrands.isSelected(),
-				ckRelations.isSelected());
+				ckStrands.isSelected());
 	}
 	private final MemoriaLayout layout = new MemoriaLayout();
 
@@ -273,10 +256,10 @@ public class MemoriaPanel extends AbstractPanel {
 			canvas.graphSet(List.of(), List.of());
 			return;
 		}
-		List<MemoriaLayout.CategoryBucket> buckets = collector.collect(currentEntity, currentFilters());
+		List<MemoriaLayout.CATBucket> buckets
+				= collector.collect(currentEntity, currentFilters());
 		MemoriaEntityType centerType = toEntityType(currentEntity);
-		MemoriaLayout.LayoutResult data = layout.compute(
-				centerType,
+		MemoriaLayout.LayoutResult data = layout.compute(centerType,
 				currentEntity.getName(),
 				MemoriaNode.defaultIconKeyGet(centerType),
 				currentEntity.getIcon(),
@@ -285,7 +268,7 @@ public class MemoriaPanel extends AbstractPanel {
 	}
 
 	private void onNodeClicked(MemoriaNode node) {
-		if (node == null || node.tierGet() == MemoriaNode.Tier.ANCHOR) {
+		if (node == null || node.tierGet() == MemoriaNode.TIER.ANCHOR) {
 			return;
 		}
 		AbstractEntity clicked = resolveEntity(node.entityTypeGet());
@@ -293,7 +276,7 @@ public class MemoriaPanel extends AbstractPanel {
 			return;
 		}
 		selectType(clicked.getObjType());
-		loadEntityCombo(clicked);
+		loadCbEntity(clicked);
 		saveSelectionToPref();
 		refreshGraph();
 	}
@@ -362,7 +345,7 @@ public class MemoriaPanel extends AbstractPanel {
 	private void restoreSelectionFromPref() {
 		String raw = mainFrame.getPref().getString(Pref.KEY.MEMORIA_SEL);
 		if (raw == null || raw.isBlank() || !raw.contains(":")) {
-			loadEntityCombo(null);
+			loadCbEntity(null);
 			return;
 		}
 		String[] parts = raw.split(":", 2);
@@ -383,16 +366,14 @@ public class MemoriaPanel extends AbstractPanel {
 					mainFrame.project.plots.get(id);
 				case STRAND ->
 					mainFrame.project.strands.get(id);
-				case RELATION ->
-					mainFrame.project.relations.get(id);
 				case TAG ->
 					mainFrame.project.tags.get(id);
 				default ->
 					null;
 			};
-			loadEntityCombo(target);
+			loadCbEntity(target);
 		} catch (Exception ex) {
-			loadEntityCombo(null);
+			loadCbEntity(null);
 		}
 	}
 
@@ -418,7 +399,8 @@ public class MemoriaPanel extends AbstractPanel {
 			canvas.exportPng(file);
 		} catch (IOException ex) {
 			LOG.err("MemoriaPanel.onExportPng", ex);
-			JOptionPane.showMessageDialog(this, ex.getMessage(), "PNG", JOptionPane.ERROR_MESSAGE);
+			JOptionPane.showMessageDialog(this, ex.getMessage(),
+					I18N.getMsg("export.png"), JOptionPane.ERROR_MESSAGE);
 		}
 	}
 
@@ -434,10 +416,9 @@ public class MemoriaPanel extends AbstractPanel {
 				|| prop.startsWith("Item")
 				|| prop.startsWith("Plot")
 				|| prop.startsWith("Strand")
-				|| prop.startsWith("Relation")
 				|| prop.startsWith("Tag")) {
 			iconCache.clear();
-			loadEntityCombo(currentEntity);
+			loadCbEntity(currentEntity);
 			refreshGraph();
 		}
 	}
@@ -474,28 +455,6 @@ public class MemoriaPanel extends AbstractPanel {
 
 		@Override
 		public AbstractEntity copyTo(MainFrame m) {
-			return this;
-		}
-	}
-
-	private static final class EntityCellRenderer extends DefaultListCellRenderer {
-
-		@Override
-		public Component getListCellRendererComponent(
-				JList<?> list,
-				Object value,
-				int index,
-				boolean isSelected,
-				boolean cellHasFocus) {
-			super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
-			if (value instanceof AbstractEntity entity) {
-				String fullName = entity.getFullName();
-				setText(fullName != null && !fullName.isBlank() ? fullName : entity.getName());
-				setIcon(entity.getIcon());
-			} else if (value == null) {
-				setText("");
-				setIcon(null);
-			}
 			return this;
 		}
 	}

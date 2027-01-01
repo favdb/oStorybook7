@@ -1,8 +1,7 @@
 /*
- * 2026
  * oStorybook: Open Source software for novelists and authors.
  * Original idea 2008 - 2012 Martin Mustun
- * Copyright (C) Favdb
+ * Copyright (C) 2026 Favdb
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -14,7 +13,7 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  */
-package storybook.ui.panels.memoria.model;
+package storybook.ui.panels.memoria;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -23,28 +22,28 @@ import javax.swing.Icon;
 import resources.icons.ICONS;
 
 /**
- * Moteur de placement sectoriel en étoile à 3 niveaux pour Memoria : centre (64x64) -> ancres de
- * catégories (16x16) -> feuilles liées (32x32).
+ * 3-level star-shaped sector placement engine for Memoria: center (64x64) -> category anchors
+ * (16x16) -> linked sheets (32x32).
  */
 public final class MemoriaLayout {
 
-	public record LeafSpec(
+	public record LEAF(
 			MemoriaEntityType entityType,
 			String label,
 			ICONS.K iconKey) {
 
-		public LeafSpec   {
+		public LEAF   {
 			Objects.requireNonNull(entityType, "entityType");
 			label = label != null ? label : "";
 		}
 	}
 
-	public record CategoryBucket(
-			MemoriaEntityType.Category category,
+	public record CATBucket(
+			MemoriaEntityType.CAT category,
 			ICONS.K anchorIconKey,
-			List<LeafSpec> leaves) {
+			List<LEAF> leaves) {
 
-		public CategoryBucket   {
+		public CATBucket   {
 			Objects.requireNonNull(category, "category");
 			leaves = leaves != null ? List.copyOf(leaves) : List.of();
 		}
@@ -114,7 +113,7 @@ public final class MemoriaLayout {
 			MemoriaEntityType centerType,
 			String centerLabel,
 			ICONS.K centerIconKey,
-			List<CategoryBucket> buckets) {
+			List<CATBucket> buckets) {
 		return compute(centerType, centerLabel, centerIconKey, null, buckets);
 	}
 
@@ -123,7 +122,7 @@ public final class MemoriaLayout {
 			String centerLabel,
 			ICONS.K centerIconKey,
 			Icon centerIcon,
-			List<CategoryBucket> buckets) {
+			List<CATBucket> buckets) {
 		Objects.requireNonNull(centerType, "centerType");
 
 		List<MemoriaNode> nodes = new ArrayList<>();
@@ -135,7 +134,7 @@ public final class MemoriaLayout {
 
 		MemoriaNode center = new MemoriaNode(
 				centerType.nodeKeyGet(),
-				MemoriaNode.Tier.CENTER,
+				MemoriaNode.TIER.CENTER,
 				centerType,
 				centerLabel,
 				resolvedCenterKey,
@@ -147,7 +146,7 @@ public final class MemoriaLayout {
 			return new LayoutResult(List.copyOf(nodes), List.copyOf(links));
 		}
 
-		List<CategoryBucket> nonEmpty = buckets.stream()
+		List<CATBucket> nonEmpty = buckets.stream()
 				.filter(b -> b != null && !b.leaves().isEmpty())
 				.toList();
 		if (nonEmpty.isEmpty()) {
@@ -164,11 +163,11 @@ public final class MemoriaLayout {
 
 		double cursorAngle = -Math.PI / 2.0; // départ à 12h
 		for (int i = 0; i < nonEmpty.size(); i++) {
-			CategoryBucket bucket = nonEmpty.get(i);
+			CATBucket bucket = nonEmpty.get(i);
 			double sweep = (2.0 * Math.PI) * (weights[i] / totalWeight);
 			double midAngle = cursorAngle + sweep / 2.0;
 
-			MemoriaEntityType.Category cat = bucket.category();
+			MemoriaEntityType.CAT cat = bucket.category();
 			String anchorId = cat.anchorIdGet();
 			MemoriaEntityType anchorEntity = MemoriaEntityType.of(cat, 0L);
 			ICONS.K anchorKey = bucket.anchorIconKey() != null
@@ -177,7 +176,7 @@ public final class MemoriaLayout {
 
 			MemoriaNode anchor = new MemoriaNode(
 					anchorId,
-					MemoriaNode.Tier.ANCHOR,
+					MemoriaNode.TIER.ANCHOR,
 					anchorEntity,
 					cat.labelGet(),
 					anchorKey);
@@ -195,7 +194,7 @@ public final class MemoriaLayout {
 	}
 
 	private void placeLeavesInSector(
-			List<LeafSpec> leaves,
+			List<LEAF> leaves,
 			String anchorId,
 			double startAngle,
 			double sweep,
@@ -206,7 +205,7 @@ public final class MemoriaLayout {
 		double baseAngle = startAngle + (sweep - usableSweep) / 2.0;
 
 		for (int i = 0; i < count; i++) {
-			LeafSpec leaf = leaves.get(i);
+			LEAF leaf = leaves.get(i);
 			int ringIndex = i / maxPerRing;
 			int indexInRing = i % maxPerRing;
 			int itemsInRing = Math.min(maxPerRing, count - ringIndex * maxPerRing);
@@ -218,7 +217,7 @@ public final class MemoriaLayout {
 			double radius = radiusLeaf + ringIndex * ringStep;
 			MemoriaNode node = new MemoriaNode(
 					leaf.entityType().nodeKeyGet(),
-					MemoriaNode.Tier.LEAF,
+					MemoriaNode.TIER.LEAF,
 					leaf.entityType(),
 					leaf.label(),
 					leaf.iconKey());
@@ -229,4 +228,5 @@ public final class MemoriaLayout {
 			links.add(new MemoriaLink(anchorId, node.idGet()));
 		}
 	}
+
 }

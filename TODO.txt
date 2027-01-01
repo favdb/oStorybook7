@@ -3,9 +3,10 @@ Idées:
 - repenser le SceneEditor pour qu'il soit plus rapide (Typist?, pb summary Wysiwyg?)
 - étudier Export odt pour gérer les liens et tableaux. 
 - ajouter multi_scenes et multi_chapters pour JOrtho et Sifter
+- changer le background du dashbord si more colored
 
 -------------------------
-TOO (framagit):
+TODO (framagit):
 - Rédiger le guide d'utilisation pour les copier/coller/couper
 - Rédiger le guide du mode Script à publier
 - Rédiger le guide Traducteur

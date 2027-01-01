@@ -1,8 +1,7 @@
 /*
- * 2026
  * oStorybook: Open Source software for novelists and authors.
  * Original idea 2008 - 2012 Martin Mustun
- * Copyright (C) Favdb
+ * Copyright (C) 2026 Favdb
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -14,17 +13,17 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  */
-package storybook.ui.panels.memoria.model;
+package storybook.ui.panels.memoria;
 
 import java.util.Objects;
 
 /**
- * Lien non orienté par défaut entre deux nœuds de la vue en étoile Memoria (centre -> ancre 16x16
- * ou ancre -> feuille 32x32).
+ * Default undirected link between two nodes in the Memoria star view (center → 16x16 anchor or
+ * anchor → 32x32 leaf).
  */
 public final class MemoriaLink {
 
-	public enum Style {
+	public enum STYLE {
 		SOLID,
 		DASHED,
 		HIGHLIGHTED
@@ -32,16 +31,16 @@ public final class MemoriaLink {
 
 	private final String sourceId;
 	private final String targetId;
-	private Style style;
+	private STYLE style;
 
 	public MemoriaLink(String sourceId, String targetId) {
-		this(sourceId, targetId, Style.SOLID);
+		this(sourceId, targetId, STYLE.SOLID);
 	}
 
-	public MemoriaLink(String sourceId, String targetId, Style style) {
+	public MemoriaLink(String sourceId, String targetId, STYLE style) {
 		this.sourceId = Objects.requireNonNull(sourceId, "sourceId");
 		this.targetId = Objects.requireNonNull(targetId, "targetId");
-		this.style = style != null ? style : Style.SOLID;
+		this.style = style != null ? style : STYLE.SOLID;
 	}
 
 	public String sourceIdGet() {
@@ -52,12 +51,12 @@ public final class MemoriaLink {
 		return targetId;
 	}
 
-	public Style styleGet() {
+	public STYLE styleGet() {
 		return style;
 	}
 
-	public void styleSet(Style style) {
-		this.style = style != null ? style : Style.SOLID;
+	public void styleSet(STYLE style) {
+		this.style = style != null ? style : STYLE.SOLID;
 	}
 
 	public boolean involvesGet(String nodeId) {

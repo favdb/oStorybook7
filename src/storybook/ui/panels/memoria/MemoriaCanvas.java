@@ -1,8 +1,7 @@
 /*
- * 2026
  * oStorybook: Open Source software for novelists and authors.
  * Original idea 2008 - 2012 Martin Mustun
- * Copyright (C) Favdb
+ * Copyright (C) 2026 Favdb
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -50,13 +49,9 @@ import javax.imageio.ImageIO;
 import javax.swing.Icon;
 import javax.swing.JPanel;
 import resources.icons.IconUtil;
-import storybook.ui.panels.memoria.model.MemoriaIconCache;
-import storybook.ui.panels.memoria.model.MemoriaLink;
-import storybook.ui.panels.memoria.model.MemoriaNode;
-import storybook.ui.panels.memoria.model.VwportState;
 
 /**
- * Zone de dessin interactive de la vue en étoile Memoria (rendu Swing/Graphics2D).
+ * Interactive drawing area for the Memoria star view (rendered using Swing/Graphics2D).
  */
 public final class MemoriaCanvas extends JPanel {
 
@@ -76,7 +71,7 @@ public final class MemoriaCanvas extends JPanel {
 					new float[]{4f, 4f}, 0f);
 
 	private final MemoriaIconCache iconCache;
-	private final VwportState vwport = new VwportState();
+	private final MemoriaState vwport = new MemoriaState();
 
 	private List<MemoriaNode> nodes = List.of();
 	private List<MemoriaLink> links = List.of();
@@ -86,14 +81,11 @@ public final class MemoriaCanvas extends JPanel {
 	private Function<MemoriaNode, String> tooltipProv;
 	private Consumer<MemoriaNode> nodeClickListener;
 
-	private MemoriaNode hovNode;
-	private MemoriaNode selNode;
-	private MemoriaNode dragNode;
+	private MemoriaNode hovNode, selNode, dragNode;
 
 	private boolean panning;
 	private Point dragStScreen;
-	private double dragStPanX;
-	private double dragStPanY;
+	private double dragStPanX, dragStPanY;
 
 	public MemoriaCanvas(MemoriaIconCache iconCache) {
 		this.iconCache = iconCache;
@@ -110,7 +102,7 @@ public final class MemoriaCanvas extends JPanel {
 				Point pt = e.getPoint();
 				MemoriaNode hit = hitTest(pt);
 				if (e.getButton() == MouseEvent.BUTTON1) {
-					if (hit != null && hit.tierGet() != MemoriaNode.Tier.ANCHOR) {
+					if (hit != null && hit.tierGet() != MemoriaNode.TIER.ANCHOR) {
 						dragNode = hit;
 						selNode = hit;
 						repaint();
@@ -252,7 +244,7 @@ public final class MemoriaCanvas extends JPanel {
 		try {
 			g2.setColor(BG_COLOR);
 			g2.fillRect(0, 0, width, height);
-			VwportState exportViewport = new VwportState();
+			MemoriaState exportViewport = new MemoriaState();
 			if (bounds != null && !bounds.isEmpty()) {
 				exportViewport.fitToBounds(bounds, width, height, 56.0);
 			}
@@ -274,7 +266,7 @@ public final class MemoriaCanvas extends JPanel {
 		}
 	}
 
-	private void renderGraph(Graphics2D g2, int width, int height, VwportState vp) {
+	private void renderGraph(Graphics2D g2, int width, int height, MemoriaState vp) {
 		g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
 				RenderingHints.VALUE_ANTIALIAS_ON);
 		g2.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING,
@@ -321,8 +313,8 @@ public final class MemoriaCanvas extends JPanel {
 			if (link == null) {
 				continue;
 			}
-			MemoriaNode a = nodeById.get(link.sourceIdGet());
-			MemoriaNode b = nodeById.get(link.targetIdGet());
+			MemoriaNode a = nodeById.get(link.sourceIdGet()),
+					b = nodeById.get(link.targetIdGet());
 			if (a == null || b == null) {
 				continue;
 			}
@@ -336,10 +328,10 @@ public final class MemoriaCanvas extends JPanel {
 				g2.setComposite(originalComposite);
 			}
 
-			if (isHighlighted || link.styleGet() == MemoriaLink.Style.HIGHLIGHTED) {
+			if (isHighlighted || link.styleGet() == MemoriaLink.STYLE.HIGHLIGHTED) {
 				g2.setStroke(STROKE_HIGHLIGHT);
 				g2.setColor(LINK_HIGHLIGHT);
-			} else if (link.styleGet() == MemoriaLink.Style.DASHED) {
+			} else if (link.styleGet() == MemoriaLink.STYLE.DASHED) {
 				g2.setStroke(STROKE_DASHED);
 				g2.setColor(LINK_DASHED);
 			} else {
@@ -364,11 +356,11 @@ public final class MemoriaCanvas extends JPanel {
 					? originalComposite
 					: AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 0.30f));
 
-			int size = node.iconSizeGet();
-			int x = (int) Math.round(node.xGet() - size / 2.0);
-			int y = (int) Math.round(node.yGet() - size / 2.0);
+			int size = node.iconSizeGet(),
+					x = (int) Math.round(node.xGet() - size / 2.0),
+					y = (int) Math.round(node.yGet() - size / 2.0);
 
-			if (node.tierGet() == MemoriaNode.Tier.ANCHOR) {
+			if (node.tierGet() == MemoriaNode.TIER.ANCHOR) {
 				g2.setColor(ANCHOR_FILL);
 				g2.fillOval(x, y, size, size);
 				g2.setColor(ANCHOR_BORDER);
@@ -419,13 +411,13 @@ public final class MemoriaCanvas extends JPanel {
 		try {
 			g2.setRenderingHint(RenderingHints.KEY_INTERPOLATION,
 					RenderingHints.VALUE_INTERPOLATION_BILINEAR);
-			int iw = Math.max(1, icon.getIconWidth());
-			int ih = Math.max(1, icon.getIconHeight());
+			int iw = Math.max(1, icon.getIconWidth()),
+					ih = Math.max(1, icon.getIconHeight());
 			double scale = Math.min((double) size / iw, (double) size / ih);
-			int drawW = Math.max(1, (int) Math.round(iw * scale));
-			int drawH = Math.max(1, (int) Math.round(ih * scale));
-			int dx = (size - drawW) / 2;
-			int dy = (size - drawH) / 2;
+			int drawW = Math.max(1, (int) Math.round(iw * scale)),
+					drawH = Math.max(1, (int) Math.round(ih * scale));
+			int dx = (size - drawW) / 2,
+					dy = (size - drawH) / 2;
 			g2.translate(dx, dy);
 			g2.scale((double) drawW / iw, (double) drawH / ih);
 			icon.paintIcon(null, g2, 0, 0);
@@ -468,7 +460,7 @@ public final class MemoriaCanvas extends JPanel {
 				continue;
 			}
 
-			MemoriaNode.Tier tier = node.tierGet();
+			MemoriaNode.TIER tier = node.tierGet();
 			float fontSize = switch (tier) {
 				case CENTER ->
 					20f;
@@ -477,7 +469,7 @@ public final class MemoriaCanvas extends JPanel {
 				case LEAF ->
 					16f;
 			};
-			int style = tier == MemoriaNode.Tier.CENTER ? Font.BOLD : Font.PLAIN;
+			int style = tier == MemoriaNode.TIER.CENTER ? Font.BOLD : Font.PLAIN;
 			int maxChars = switch (tier) {
 				case CENTER ->
 					34;
@@ -492,24 +484,22 @@ public final class MemoriaCanvas extends JPanel {
 			g2.setFont(font);
 			FontMetrics fm = g2.getFontMetrics();
 
-			int textW = fm.stringWidth(text);
-			int textH = fm.getHeight();
-			int padX = tier == MemoriaNode.Tier.ANCHOR ? 3 : 4;
-			int padY = 1;
+			int textW = fm.stringWidth(text), textH = fm.getHeight();
+			int padX = tier == MemoriaNode.TIER.ANCHOR ? 3 : 4, padY = 1;
 
-			double boxW = textW + padX * 2.0;
-			double boxH = textH + padY * 2.0;
-			double boxX = node.xGet() - boxW / 2.0;
-			double boxY = node.yGet() + node.iconSizeGet() / 2.0 + 3.0;
+			double boxW = textW + padX * 2.0,
+					boxH = textH + padY * 2.0,
+					boxX = node.xGet() - boxW / 2.0,
+					boxY = node.yGet() + node.iconSizeGet() / 2.0 + 3.0;
 
 			Rectangle2D.Double rect = new Rectangle2D.Double(boxX, boxY, boxW, boxH);
-			if (tier != MemoriaNode.Tier.CENTER && overlapsAny(rect, placed)) {
+			if (tier != MemoriaNode.TIER.CENTER && overlapsAny(rect, placed)) {
 				rect.y = node.yGet() - node.iconSizeGet() / 2.0 - boxH - 3.0;
 			}
 			placed.add(rect);
 			node.labelBoundsSet(rect);
 
-			if (tier != MemoriaNode.Tier.ANCHOR || isHighlighted) {
+			if (tier != MemoriaNode.TIER.ANCHOR || isHighlighted) {
 				g2.setColor(LABEL_BG);
 				g2.fillRoundRect(
 						(int) Math.round(rect.x),
@@ -519,7 +509,7 @@ public final class MemoriaCanvas extends JPanel {
 						6, 6);
 			}
 
-			g2.setColor(tier == MemoriaNode.Tier.ANCHOR ? ANCHOR_BORDER : LABEL_FG);
+			g2.setColor(tier == MemoriaNode.TIER.ANCHOR ? ANCHOR_BORDER : LABEL_FG);
 			g2.drawString(
 					text,
 					(int) Math.round(rect.x + padX),
@@ -564,10 +554,8 @@ public final class MemoriaCanvas extends JPanel {
 		if (nodes.isEmpty()) {
 			return null;
 		}
-		double minX = Double.POSITIVE_INFINITY;
-		double minY = Double.POSITIVE_INFINITY;
-		double maxX = Double.NEGATIVE_INFINITY;
-		double maxY = Double.NEGATIVE_INFINITY;
+		double minX = Double.POSITIVE_INFINITY, minY = Double.POSITIVE_INFINITY;
+		double maxX = Double.NEGATIVE_INFINITY, maxY = Double.NEGATIVE_INFINITY;
 		for (MemoriaNode n : nodes) {
 			double half = n.iconSizeGet() / 2.0 + 16.0;
 			minX = Math.min(minX, n.xGet() - half);

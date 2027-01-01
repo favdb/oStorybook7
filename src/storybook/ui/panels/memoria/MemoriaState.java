@@ -1,8 +1,7 @@
 /*
- * 2026
  * oStorybook: Open Source software for novelists and authors.
  * Original idea 2008 - 2012 Martin Mustun
- * Copyright (C) Favdb
+ * Copyright (C) 2026 Favdb
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -14,7 +13,7 @@
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  */
-package storybook.ui.panels.memoria.model;
+package storybook.ui.panels.memoria;
 
 import java.awt.Point;
 import java.awt.geom.AffineTransform;
@@ -22,17 +21,13 @@ import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 
 /**
- * État de cadrage (zoom + panoramique) de la vue Memoria, partagé entre le rendu
- * Graphics2D, le hit-testing et l'export PNG.
+ * Frame status (zoom + pan) of the “Memoria” view, shared between the Graphics2D rendering, hit
+ * testing, and PNG export.
  */
-public final class VwportState {
+public final class MemoriaState {
 
-	public static final double MIN_ZOOM = 0.25;
-	public static final double MAX_ZOOM = 3.0;
-
-	private double zoom = 1.0;
-	private double panX = 0.0;
-	private double panY = 0.0;
+	public static final double MIN_ZOOM = 0.25, MAX_ZOOM = 3.0;
+	private double zoom = 1.0, panX = 0.0, panY = 0.0;
 
 	public double zoomGet() {
 		return zoom;
@@ -76,38 +71,36 @@ public final class VwportState {
 		panY = 0.0;
 	}
 
-	public AffineTransform transformGet(int viewWidth, int viewHeight) {
+	public AffineTransform transformGet(int vwWidth, int vwHeight) {
 		AffineTransform at = new AffineTransform();
-		at.translate(viewWidth / 2.0 + panX, viewHeight / 2.0 + panY);
+		at.translate(vwWidth / 2.0 + panX, vwHeight / 2.0 + panY);
 		at.scale(zoom, zoom);
 		return at;
 	}
 
-	public Point2D.Double screenToWorld(Point screen, int viewWidth, int viewHeight) {
-		double cx = viewWidth / 2.0 + panX;
-		double cy = viewHeight / 2.0 + panY;
+	public Point2D.Double screenToWorld(Point screen, int vwWidth, int vwHeight) {
+		double cx = vwWidth / 2.0 + panX;
+		double cy = vwHeight / 2.0 + panY;
 		return new Point2D.Double((screen.x - cx) / zoom, (screen.y - cy) / zoom);
 	}
 
-	public Point2D.Double worldToScreen(double worldX, double worldY, int viewWidth, int viewHeight) {
-		double cx = viewWidth / 2.0 + panX;
-		double cy = viewHeight / 2.0 + panY;
+	public Point2D.Double worldToScreen(double worldX, double worldY, int vwWidth, int vwHeight) {
+		double cx = vwWidth / 2.0 + panX;
+		double cy = vwHeight / 2.0 + panY;
 		return new Point2D.Double(worldX * zoom + cx, worldY * zoom + cy);
 	}
 
 	/**
 	 * Ajuste le zoom autour d'un point écran afin que le point graphe sous le curseur reste fixe.
 	 */
-	public void zoomAt(Point screen, double factor, int viewWidth, int viewHeight) {
+	public void zoomAt(Point screen, double factor, int vwWidth, int vwHeight) {
 		if (screen == null || !Double.isFinite(factor) || factor <= 0.0) {
 			return;
 		}
-		Point2D.Double before = screenToWorld(screen, viewWidth, viewHeight);
+		Point2D.Double before = screenToWorld(screen, vwWidth, vwHeight);
 		zoomSet(zoom * factor);
-		double cx = viewWidth / 2.0 + panX;
-		double cy = viewHeight / 2.0 + panY;
-		double afterX = before.x * zoom + cx;
-		double afterY = before.y * zoom + cy;
+		double cx = vwWidth / 2.0 + panX, cy = vwHeight / 2.0 + panY;
+		double afterX = before.x * zoom + cx, afterY = before.y * zoom + cy;
 		panXSet(panX + (screen.x - afterX));
 		panYSet(panY + (screen.y - afterY));
 	}
@@ -115,13 +108,13 @@ public final class VwportState {
 	/**
 	 * Cadrage automatique d'une boîte englobante monde dans la zone visible avec marge.
 	 */
-	public void fitToBounds(Rectangle2D bounds, int viewWidth, int viewHeight, double marginPx) {
-		if (bounds == null || bounds.isEmpty() || viewWidth <= 0 || viewHeight <= 0) {
+	public void fitToBounds(Rectangle2D bounds, int vwWidth, int vwHeight, double marginPx) {
+		if (bounds == null || bounds.isEmpty() || vwWidth <= 0 || vwHeight <= 0) {
 			reset();
 			return;
 		}
-		double availW = Math.max(1.0, viewWidth - 2.0 * marginPx);
-		double availH = Math.max(1.0, viewHeight - 2.0 * marginPx);
+		double availW = Math.max(1.0, vwWidth - 2.0 * marginPx);
+		double availH = Math.max(1.0, vwHeight - 2.0 * marginPx);
 		double scaleX = availW / Math.max(1.0, bounds.getWidth());
 		double scaleY = availH / Math.max(1.0, bounds.getHeight());
 		zoomSet(Math.min(scaleX, scaleY));
@@ -131,4 +124,5 @@ public final class VwportState {
 		panXSet(-centerX * zoom);
 		panYSet(-centerY * zoom);
 	}
+
 }
